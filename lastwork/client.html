@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛雪音乐 - 客户端下载</title>
+    <!-- 引入Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* 继承原有配色变量 */
+            --lx-primary: #a5d6a7;       
+            --lx-primary-dark: #81c784;  
+            --lx-secondary: #ff8a65;     
+            --lx-text: #333;             
+            --lx-text-light: #666;       
+            --lx-bg: #e8f9e6;            
+            --lx-card-bg: #e0f7fa;       
+            --lx-border: #ccc;           
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--lx-bg);
+            color: var(--lx-text);
+            line-height: 1.6;
+            padding-top: 70px; /* 为固定导航栏留出空间 */
+        }
+
+        /* 导航栏样式 */
+        .lx-navbar {
+            background-color: var(--lx-card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 8px 0;
+        }
+
+        /* 优化后的Logo样式 */
+        .lx-logo {
+            height: 32px; /* 调整Logo高度 */
+            width: auto;  /* 保持宽高比例 */
+            transition: height 0.3s ease; /* 添加平滑过渡效果 */
+        }
+        
+        /* 小屏幕适配 */
+        @media (max-width: 576px) {
+            .lx-logo {
+                height: 28px; /* 在手机等小屏幕设备上进一步缩小 */
+            }
+        }
+
+        .lx-nav-link {
+            color: var(--lx-text-light);
+            font-size: 15px;
+            padding: 8px 15px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .lx-nav-link:hover,
+        .lx-nav-link.active {
+            color: var(--lx-primary);
+            background-color: rgba(165, 214, 167, 0.1);
+        }
+
+        .lx-search {
+            background-color: #d0e8d4;
+            border-radius: 20px;
+            padding: 8px 15px;
+            max-width: 280px;
+            border: 1px solid var(--lx-border);
+            position: relative; /* 添加位置相对属性以便于添加搜索按钮 */
+        }
+
+        .lx-search input {
+            background-color: transparent;
+            border: none;
+            outline: none;
+            width: 90%;
+            color: var(--lx-text);
+        }
+
+        .lx-search .lx-search-btn {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            background-color: var(--lx-secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            padding: 6px;
+            cursor: pointer;
+        }
+
+        .lx-btn-vip {
+            background: linear-gradient(135deg, #ff8a65, #f57c00);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 20px !important;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .lx-btn-vip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+        }
+
+        /* 客户端标题样式 */
+        .client-header {
+            background: linear-gradient(135deg, var(--lx-primary), var(--lx-primary-dark));
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(165, 214, 167, 0.3);
+        }
+
+        .client-header h1 {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        .client-header p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 下载按钮样式 */
+        .download-btn {
+            background: linear-gradient(135deg, #ff8a65, #f57c00);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 30px;
+            display: inline-block;
+            transition: transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(245, 124, 0, 0.4);
+        }
+
+        /* 客户端特性卡片 */
+        .feature-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .feature-card i {
+            font-size: 36px;
+            color: var(--lx-primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: var(--lx-text);
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--lx-text-light);
+            font-size: 14px;
+        }
+
+        /* 系统选择样式 */
+        .os-choice {
+            background-color: var(--lx-card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 40px 0;
+        }
+
+        .os-btn {
+            width: 120px;
+            height: 120px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 15px;
+        }
+
+        .os-btn.active,
+        .os-btn:hover {
+            background-color: var(--lx-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(165, 214, 167, 0.3);
+        }
+
+        .os-btn i {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .os-btn span {
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 766px) {
+            .client-header h1 {
+                font-size: 28px;
+            }
+
+            .os-btn {
+                width: 80px;
+                height: 80px;
+                font-size: 12px;
+                margin: 0 10px;
+            }
+
+            .os-btn i {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（复用原有导航，添加fixed-top类） -->
+    <nav class="navbar navbar-expand-lg lx-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="../img/落雪音乐图标.jpeg" alt="洛雪音乐" class="lx-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link" href="home.html"><i class="fas fa-music me-2"></i>发现音乐</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link active" href="client.html"><i class="fas fa-download me-2"></i>客户端</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link" href="musician.html"><i class="fas fa-microphone me-2"></i>音乐人</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link" href="set.html"><i class="fas fa-cog me-2"></i>设置</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="lx-search me-3">
+                        <input id="searchInput" type="text" placeholder="搜索音乐、歌手等">
+                        <button id="searchButton" class="lx-search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <a href="support.html" class="btn btn-sm lx-btn-vip me-2"><i class="fas fa-crown me-1"></i>支持我们</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm">登录</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 客户端下载主内容 -->
+    <main class="container">
+        <div class="client-header">
+            <h1>立即下载洛雪音乐客户端</h1>
+            <p>全平台支持，免费无广告，畅享无损音质</p>
+            <a href="#" class="download-btn mt-4">
+                <i class="fas fa-download me-2"></i> 一键下载
+            </a>
+        </div>
+
+        <!-- 系统选择 -->
+        <div class="os-choice text-center">
+            <h4 class="mb-4">选择您的操作系统</h4>
+            <div class="d-flex justify-content-center">
+                <div class="os-btn active" data-os="win">
+                    <i class="fab fa-windows"></i>
+                    <span>Windows</span>
+                </div>
+                <div class="os-btn" data-os="mac">
+                    <i class="fab fa-apple"></i>
+                    <span>macOS</span>
+                </div>
+                <div class="os-btn" data-os="linux">
+                    <i class="fab fa-linux"></i>
+                    <span>Linux</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 客户端特性 -->
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-music"></i>
+                    <h3>无损音质</h3>
+                    <p>支持多种无损音频格式，享受高品质音乐</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-compress"></i>
+                    <h3>轻量高效</h3>
+                    <p>基于Electron开发，性能优化卓越，资源占用低</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>安全无广告</h3>
+                    <p>纯净无广告体验，所有代码开源可查</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 更新日志 -->
+        <div class="mt-5">
+            <h2 class="lx-section-title">最新版本 v2.8.6</h2>
+            <ul class="list-group">
+                <li class="list-group-item">
+                    <h5 class="mb-2"><i class="fas fa-star me-2"></i>新增功能</h5>
+                    <p>- 支持歌词实时滚动显示</p>
+                    <p>- 新增夜间模式自动切换</p>
+                </li>
+                <li class="list-group-item">
+                    <h5 class="mb-2"><i class="fas fa-wrench me-2"></i>优化改进</h5>
+                    <p>- 提升搜索响应速度</p>
+                    <p>- 优化播放列表管理体验</p>
+                </li>
+                <li class="list-group-item">
+                    <h5 class="mb-2"><i class="fas fa-bug me-2"></i>问题修复</h5>
+                    <p>- 修复部分设备音频输出异常</p>
+                    <p>- 解决歌词显示错位问题</p>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- 页脚（复用原有页脚） -->
+    <footer class="lx-footer text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>关于洛雪音乐</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">项目介绍</a></li>
+                        <li><a href="#" class="text-white-50">更新日志</a></li>
+                        <li><a href="#" class="text-white-50">帮助文档</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>支持我们</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">捐赠支持</a></li>
+                        <li><a href="#" class="text-white-50">反馈建议</a></li>
+                        <li><a href="#" class="text-white-50">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>联系我们</h5>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fas fa-envelope fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-white-50 mt-3">
+                <small>洛雪音乐助手 - 一个基于 Electron + Vue 开发的音乐软件</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 操作系统选择交互
+        document.querySelectorAll('.os-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有按钮的active类
+                document.querySelectorAll('.os-btn').forEach(b => b.classList.remove('active'));
+                // 添加当前按钮的active类
+                this.classList.add('active');
+                
+                // 获取选择的操作系统
+                const os = this.dataset.os;
+                // 这里可以添加下载链接切换逻辑
+                console.log('选择的操作系统:', os);
+            });
+        });
+    </script>
+</body>
+</html>

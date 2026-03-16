@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛雪音乐 - 发现好音乐</title>
+    <!-- 引入Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --lx-primary: #a5d6a7;       /* 浅绿色 */
+            --lx-primary-dark: #81c784;  /* 更深一点的浅绿色 */
+            --lx-secondary: #ff8a65;     /* 辅助橙色 */
+            --lx-text: #333;             /* 主要文字 */
+            --lx-text-light: #666;       /* 次要文字 */
+            --lx-bg: #e8f9e6;            /* 页面背景 */
+            --lx-card-bg: #e0f7fa;       /* 卡片背景 */
+            --lx-border: #ccc;           /* 边框颜色 */
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--lx-bg);
+            color: var(--lx-text);
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        .lx-navbar {
+            background-color: var(--lx-card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 8px 0;
+        }
+
+        .lx-logo {
+            height: 30px;
+            filter: brightness(0) invert(1);
+        }
+
+        .lx-nav-link {
+            color: var(--lx-text-light);
+            font-size: 15px;
+            padding: 8px 15px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .lx-nav-link:hover,
+        .lx-nav-link.active {
+            color: var(--lx-primary);
+            background-color: rgba(165, 214, 167, 0.1);
+        }
+
+        .lx-search {
+            background-color: #d0e8d4;
+            border-radius: 20px;
+            padding: 8px 15px;
+            max-width: 280px;
+            border: 1px solid var(--lx-border);
+            position: relative; /* 添加位置相对属性以便于添加搜索按钮 */
+        }
+
+        .lx-search input {
+            background-color: transparent;
+            border: none;
+            outline: none;
+            width: 90%;
+            color: var(--lx-text);
+        }
+
+        .lx-search .lx-search-btn {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            background-color: var(--lx-secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            padding: 6px;
+            cursor: pointer;
+        }
+
+        .lx-btn-vip {
+            background: linear-gradient(135deg, #ff8a65, #f57c00);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 20px !important;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .lx-btn-vip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+        }
+
+        /* 主要内容区域 */
+        .lx-section {
+            padding: 40px 0;
+        }
+
+        .lx-section-title {
+            font-size: 28px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--lx-text);
+        }
+
+        .lx-section-title:after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--lx-primary);
+        }
+
+        /* 歌单卡片 */
+        .lx-playlist-card {
+            background-color: var(--lx-card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            border: 1px solid var(--lx-border);
+        }
+
+        .lx-playlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .lx-playlist-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            transition: transform 0.2s ease;
+        }
+
+        .lx-playlist-card:hover .lx-playlist-img {
+            transform: scale(1.05);
+        }
+
+        .lx-playlist-info {
+            padding: 15px;
+        }
+
+        .lx-playlist-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: var(--lx-text);
+        }
+
+        .lx-playlist-count {
+            color: var(--lx-text-light);
+            font-size: 13px;
+        }
+
+        /* 播放按钮 */
+        .lx-play-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .lx-playlist-card:hover .lx-play-btn {
+            opacity: 1;
+            background-color: var(--lx-primary);
+        }
+
+        /* 新歌列表 */
+        .lx-song-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: var(--lx-card-bg);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--lx-border);
+        }
+
+        .lx-song-item:hover {
+            background-color: rgba(165, 214, 167, 0.1);
+            transform: translateX(5px);
+        }
+
+        .lx-song-cover {
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+
+        .lx-song-info {
+            flex: 1;
+        }
+
+        .lx-song-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+            color: var(--lx-text);
+        }
+
+        .lx-song-artist {
+            color: var(--lx-text-light);
+            font-size: 13px;
+        }
+
+        .lx-song-duration {
+            color: var(--lx-text-light);
+            font-size: 14px;
+        }
+
+        /* 分页器 */
+        .lx-pagination .page-item .page-link {
+            border-radius: 50% !important;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 3px;
+            color: var(--lx-text-light);
+            border: 1px solid var(--lx-border);
+            background-color: var(--lx-card-bg);
+        }
+
+        .lx-pagination .page-item.active .page-link {
+            background-color: var(--lx-primary);
+            color: white;
+            border-color: var(--lx-primary);
+        }
+
+        /* 页脚 */
+        .lx-footer {
+            background-color: #0a2a12;
+            border-top: 1px solid var(--lx-border);
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 766px) {
+            .lx-section {
+                padding: 30px 0;
+            }
+
+            .lx-section-title {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+
+            .lx-nav-link {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg lx-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="../img/落雪音乐图标.jpeg" alt="洛雪音乐" class="lx-logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link active" href="home.html"><i class="fas fa-music me-2"></i>发现音乐</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="musician.html"><i class="fas fa-microphone me-2"></i>音乐人</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="client.html"><i class="fas fa-download me-2"></i>客户端</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="set.html"><i class="fas fa-cog me-2"></i>设置</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="shop.html"><i class="fas fa-store me-2"></i>商城</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center">
+                <div class="lx-search me-3">
+                    <!-- <i class="fas fa-search text-muted me-2"></i> -->
+                    <input id="searchInput" type="text" placeholder="搜索音乐、歌手等">
+                    <button id="searchButton" class="lx-search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <a href="support.html" class="btn btn-sm lx-btn-vip me-2"><i class="fas fa-crown me-1"></i>支持我们</a>
+                
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- 二级导航 -->
+<div class="container py-2 border-bottom border-dark">
+    <ul class="nav justify-content-center">
+        <li class="nav-item">
+            <a class="nav-link lx-nav-link active" href="#">推荐</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link lx-nav-link" href="#">排行榜</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link lx-nav-link" href="#">歌单</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link lx-nav-link" href="#">歌手</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link lx-nav-link" href="#">专辑</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link lx-nav-link" href="#">MV</a>
+        </li>
+    </ul>
+</div>
+
+<!-- 主要内容 -->
+<main class="container">
+    <!-- 推荐歌单 -->
+    <section class="lx-section">
+        <h2 class="lx-section-title">推荐歌单</h2>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="lx-playlist-card">
+                    <div class="position-relative overflow-hidden">
+                        <img src="https://picsum.photos/300/300?random=1" class="lx-playlist-img" alt="歌单封面">
+                        <button class="lx-play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="lx-playlist-info">
+                        <h5 class="lx-playlist-title">2023年度热门歌曲合集</h5>
+                        <div class="lx-playlist-count">
+                            <i class="fas fa-headphones me-1"></i>214.4万
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="lx-playlist-card">
+                    <div class="position-relative overflow-hidden">
+                        <img src="https://picsum.photos/300/300?random=2" class="lx-playlist-img" alt="歌单封面">
+                        <button class="lx-play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="lx-playlist-info">
+                        <h5 class="lx-playlist-title">深夜工作学习必备纯音乐</h5>
+                        <div class="lx-playlist-count">
+                            <i class="fas fa-headphones me-1"></i>58.5万
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="lx-playlist-card">
+                    <div class="position-relative overflow-hidden">
+                        <img src="https://picsum.photos/300/300?random=3" class="lx-playlist-img" alt="歌单封面">
+                        <button class="lx-play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="lx-playlist-info">
+                        <h5 class="lx-playlist-title">经典老歌：90年代金曲回顾</h5>
+                        <div class="lx-playlist-count">
+                            <i class="fas fa-headphones me-1"></i>116.2万
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="lx-playlist-card">
+                    <div class="position-relative overflow-hidden">
+                        <img src="https://picsum.photos/300/300?random=4" class="lx-playlist-img" alt="歌单封面">
+                        <button class="lx-play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                    <div class="lx-playlist-info">
+                        <h5 class="lx-playlist-title">欧美流行：Billboard Top 50</h5>
+                        <div class="lx-playlist-count">
+                            <i class="fas fa-headphones me-1"></i>82.8万
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="mt-4">
+            <ul class="pagination lx-pagination justify-content-center">
+                <li class="page-item"><a class="page-link" href="#"><i class="fas fa-angle-left"></i></a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">4</a></li>
+                <li class="page-item"><a class="page-link" href="#">5</a></li>
+                <li class="page-item"><a class="page-link" href="#"><i class="fas fa-angle-right"></i></a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <!-- 新歌首发 -->
+    <section class="lx-section">
+        <h2 class="lx-section-title">最新音乐</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="lx-song-item">
+                    <img src="https://picsum.photos/100/100?random=5" class="lx-song-cover" alt="歌曲封面">
+                    <div class="lx-song-info">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="lx-song-name mb-0">星辰大海</h5>
+                            <span class="lx-song-duration">03:25</span>
+                        </div>
+                        <p class="lx-song-artist mb-0">张杰</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="lx-song-item">
+                    <img src="https://picsum.photos/100/100?random=6" class="lx-song-cover" alt="歌曲封面">
+                    <div class="lx-song-info">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="lx-song-name mb-0">孤勇者</h5>
+                            <span class="lx-song-duration">03:31</span>
+                        </div>
+                        <p class="lx-song-artist mb-0">陈奕迅</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="lx-song-item">
+                    <img src="https://picsum.photos/100/100?random=7" class="lx-song-cover" alt="歌曲封面">
+                    <div class="lx-song-info">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="lx-song-name mb-0">起风了</h5>
+                            <span class="lx-song-duration">03:54</span>
+                        </div>
+                        <p class="lx-song-artist mb-0">吴青峰</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="lx-song-item">
+                    <img src="https://picsum.photos/100/100?random=8" class="lx-song-cover" alt="歌曲封面">
+                    <div class="lx-song-info">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="lx-song-name mb-0">光的方向</h5>
+                            <span class="lx-song-duration">04:12</span>
+                        </div>
+                        <p class="lx-song-artist mb-0">张碧晨</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="lx-footer text-white py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5>关于洛雪音乐</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50">项目介绍</a></li>
+                    <li><a href="#" class="text-white-50">更新日志</a></li>
+                    <li><a href="#" class="text-white-50">帮助文档</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>支持我们</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50">捐赠支持</a></li>
+                    <li><a href="#" class="text-white-50">反馈建议</a></li>
+                    <li><a href="#" class="text-white-50">GitHub</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>联系我们</h5>
+                <div class="d-flex">
+                    <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fas fa-envelope fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-white-50 mt-3">
+            <small>洛雪音乐助手 - 一个基于 Electron + Vue 开发的音乐软件</small>
+        </div>
+    </div>
+</footer>
+
+<!-- 引入Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var searchInput = document.getElementById('searchInput');
+        var searchButton = document.getElementById('searchButton');
+
+        // 监听输入框的回车事件
+        searchInput.addEventListener('keydown', function(event) {
+            if (event.key === "Enter") {
+                performSearch();
+            }
+        });
+
+        // 监听搜索按钮的点击事件
+        searchButton.addEventListener('click', performSearch);
+
+        function performSearch() {
+            var query = searchInput.value.trim();
+            if (query) {
+                window.location.href = 'search.html?q=' + encodeURIComponent(query);
+            }
+        }
+    });
+</script>
+</body>
+</html>

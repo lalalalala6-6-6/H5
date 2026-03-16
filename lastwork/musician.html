@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛雪音乐 - 音乐人入驻</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#a5d6a7',
+                        'primary-dark': '#81c784',
+                        'primary-light': '#d0e8d4',
+                        secondary: '#ff8a65',
+                        dark: '#333333',
+                        'dark-gray': '#666666',
+                        'light-gray': '#f5f5f5',
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 12px rgba(165, 214, 167, 0.2)',
+                        'card-hover': '0 8px 24px rgba(165, 214, 167, 0.3)',
+                    }
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+                100% { transform: translateY(0px); }
+            }
+            .bg-gradient-music {
+                background: linear-gradient(135deg, var(--tw-gradient-stops));
+            }
+        }
+    </style>
+</head>
+<body class="bg-light-gray text-dark">
+    <!-- 导航栏 -->
+    <nav class="sticky top-0 z-50 bg-white/80 bg-blur border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <img src="../img/落雪音乐图标.jpeg" alt="洛雪音乐" class="h-8">
+                    </a>
+                    <div class="hidden md:flex ml-10 space-x-8">
+                        <a href="home.html" class="text-dark-gray hover:text-primary-dark transition-colors duration-200">发现音乐</a>
+                        <a href="#" class="text-dark-gray hover:text-primary-dark transition-colors duration-200">客户端</a>
+                        <a href="set.html" class="text-dark-gray hover:text-primary-dark transition-colors duration-200">设置</a>
+                        <a href="client.html" class="text-primary-dark font-medium border-b-2 border-primary-dark pb-1">音乐人</a>
+                        <a href="shop.html" class="text-dark-gray hover:text-primary-dark transition-colors duration-200">商城</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="搜索音乐、歌手、专辑" class="pl-10 pr-4 py-2 rounded-full bg-light-gray focus:outline-none focus:ring-2 focus:ring-primary/30 w-48 lg:w-64 transition-all duration-300">
+                        <i class="fa fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-full transition-all duration-200 hidden md:block hover-scale">
+                        入驻音乐人
+                    </button>
+                    <button class="md:hidden text-dark">
+                        <i class="fa fa-search text-xl"></i>
+                    </button>
+                    <button class="md:hidden text-dark">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <header class="relative h-[70vh] min-h-[500px] overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-music from-primary/90 to-primary-dark/90">
+            <!-- 装饰元素 -->
+            <div class="absolute top-1/4 left-1/4 w-32 h-32 bg-white/10 rounded-full animate-float" style="animation-delay: 0s;"></div>
+            <div class="absolute bottom-1/3 right-1/5 w-40 h-40 bg-white/10 rounded-full animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 right-1/3 w-24 h-24 bg-white/10 rounded-full animate-float" style="animation-delay: 4s;"></div>
+            <div class="absolute bottom-1/4 left-1/5 w-36 h-36 bg-white/10 rounded-full animate-float" style="animation-delay: 1s;"></div>
+        </div>
+        <div class="container mx-auto px-4 relative h-full flex items-center">
+            <div class="w-full md:w-1/2 text-white">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow">
+                    成为洛雪音乐人<br>让世界听见你的声音
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-white/90 max-w-lg">
+                    加入我们，享受全方位的音乐推广服务，获得更多曝光机会，连接全球粉丝。
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <button class="bg-white text-primary-dark px-8 py-3 rounded-full font-semibold hover:bg-white/90 transition-all duration-300 hover-scale">
+                        立即入驻
+                    </button>
+                    <button class="bg-white/10 text-white border border-white/30 px-8 py-3 rounded-full font-semibold hover:bg-white/20 transition-all duration-300 hover-scale">
+                        了解更多
+                    </button>
+                </div>
+                <div class="mt-10 flex items-center space-x-6">
+                    <div class="flex -space-x-2">
+                        <img src="https://picsum.photos/100/100?random=1001" alt="音乐人" class="w-10 h-10 rounded-full border-2 border-white">
+                        <img src="https://picsum.photos/100/100?random=1002" alt="音乐人" class="w-10 h-10 rounded-full border-2 border-white">
+                        <img src="https://picsum.photos/100/100?random=1003" alt="音乐人" class="w-10 h-10 rounded-full border-2 border-white">
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-primary-dark flex items-center justify-center text-xs font-bold">
+                            80k+
+                        </div>
+                    </div>
+                    <div class="text-white/90 text-sm">
+                        已有超过80,000名音乐人加入
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:block absolute right-0 bottom-0 top-0 w-1/2 flex items-center justify-center">
+                <div class="relative w-[80%] aspect-square">
+                    <div class="absolute inset-0 bg-white/10 rounded-full blur-2xl"></div>
+                    <img src="https://picsum.photos/800/800?random=101" alt="音乐人" class="absolute inset-0 w-full h-full object-cover rounded-full border-8 border-white/20 animate-float">
+                    <!-- 浮动元素 -->
+                    <div class="absolute -top-5 -left-5 bg-white p-3 rounded-lg shadow-lg hover-scale">
+                        <div class="flex items-center">
+                            <i class="fa fa-music text-primary-dark text-xl mr-2"></i>
+                            <div>
+                                <div class="font-bold text-dark">1.2亿</div>
+                                <div class="text-xs text-dark-gray">月播放量</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-white p-3 rounded-lg shadow-lg hover-scale">
+                        <div class="flex items-center">
+                            <i class="fa fa-users text-primary-dark text-xl mr-2"></i>
+                            <div>
+                                <div class="font-bold text-dark">320万</div>
+                                <div class="text-xs text-dark-gray">粉丝关注</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 波浪装饰 -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" class="w-full">
+                <path fill="#ffffff" fill-opacity="1" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,100L1360,100C1280,100,1120,100,960,100C800,100,640,100,480,100C320,100,160,100,80,100L0,100Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 入驻优势 -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">为什么选择洛雪音乐人</h2>
+                <p class="mt-4 text-dark-gray max-w-2xl mx-auto">
+                    我们提供全方位的音乐服务，助力音乐人实现梦想，获得更多机会与收益
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 优势卡片1 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-line-chart text-primary-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">精准推广</h3>
+                    <p class="text-dark-gray">
+                        根据受众特征精准推广，让你的音乐触达目标人群，获得更多播放量和关注。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片2 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-handshake-o text-primary-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">版权保护</h3>
+                    <p class="text-dark-gray">
+                        完善的版权保护机制，确保你的音乐作品得到充分保护，获得合理收益分配。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片3 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-users text-primary-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">粉丝运营</h3>
+                    <p class="text-dark-gray">
+                        提供粉丝运营工具和策略，帮助你建立忠实粉丝群体，增加粉丝粘性和活跃度。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片4 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-microphone text-primary-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">演出机会</h3>
+                    <p class="text-dark-gray">
+                        连接线下演出资源，为你提供更多演出机会，扩大音乐影响力和舞台经验。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片5 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-comments text-primary-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">数据分析</h3>
+                    <p class="text-dark-gray">
+                        详细的音乐数据统计和分析，帮助你了解听众喜好，优化音乐创作方向。
+                    </p>
+                </div>
+                
+                <!-- 优势卡片6 -->
+                <div class="bg-white rounded-xl shadow-card p-6 hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-globe text-primary-dark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">全球曝光</h3>
+                    <p class="text-dark-gray">
+                        多平台分发和推广，让你的音乐获得全球曝光机会，连接国际音乐市场。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 入驻流程 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">简单三步，开启音乐之旅</h2>
+                <p class="mt-4 text-dark-gray max-w-2xl mx-auto">
+                    入驻流程简单便捷，快速成为平台认证音乐人
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 步骤1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">提交申请</h3>
+                    <p class="text-dark-gray">
+                        填写个人信息和音乐作品资料，提交入驻申请
+                    </p>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">审核认证</h3>
+                    <p class="text-dark-gray">
+                        我们将在3个工作日内审核你的申请并给予回复
+                    </p>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">发布作品</h3>
+                    <p class="text-dark-gray">
+                        审核通过后，即可上传和发布你的音乐作品
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover-scale">
+                    立即入驻
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 入驻表单 -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2">
+                    <h2 class="text-3xl md:text-4xl font-bold">填写入驻信息</h2>
+                    <p class="mt-4 text-dark-gray">
+                        请填写以下信息完成入驻申请，我们将尽快审核并与你联系
+                    </p>
+                    
+                    <div class="mt-8 space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark mt-1 flex-shrink-0">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold">免费入驻</h3>
+                                <p class="text-dark-gray text-sm">不收取任何入驻费用</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark mt-1 flex-shrink-0">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold">快速审核</h3>
+                                <p class="text-dark-gray text-sm">3个工作日内完成审核</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark mt-1 flex-shrink-0">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold">专业支持</h3>
+                                <p class="text-dark-gray text-sm">专属音乐顾问一对一服务</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 p-4 bg-primary/5 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fa fa-info-circle text-primary-dark mr-3"></i>
+                            <p class="text-dark-gray text-sm">
+                                入驻成功后，你将获得音乐人专属认证标识，享受平台提供的各项特权和服务。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <div class="bg-white rounded-xl shadow-card p-8">
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 姓名 -->
+                                <div>
+                                    <label class="block text-dark-gray font-medium mb-2" for="realName">
+                                        真实姓名
+                                    </label>
+                                    <input type="text" id="realName" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200" placeholder="请输入真实姓名">
+                                </div>
+                                
+                                <!-- 艺名 -->
+                                <div>
+                                    <label class="block text-dark-gray font-medium mb-2" for="stageName">
+                                        艺名/组合名
+                                    </label>
+                                    <input type="text" id="stageName" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200" placeholder="请输入艺名或组合名">
+                                </div>
+                                
+                                <!-- 手机号 -->
+                                <div>
+                                    <label class="block text-dark-gray font-medium mb-2" for="phone">
+                                        手机号码
+                                    </label>
+                                    <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200" placeholder="请输入手机号码">
+                                </div>
+                                
+                                <!-- 邮箱 -->
+                                <div>
+                                    <label class="block text-dark-gray font-medium mb-2" for="email">
+                                        电子邮箱
+                                    </label>
+                                    <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200" placeholder="请输入电子邮箱">
+                                </div>
+                                
+                                <!-- 音乐类型 -->
+                                <div>
+                                    <label class="block text-dark-gray font-medium mb-2" for="musicType">
+                                        音乐类型
+                                    </label>
+                                    <select id="musicType" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200">
+                                        <option value="">请选择音乐类型</option>
+                                        <option value="pop">流行</option>
+                                        <option value="rock">摇滚</option>
+                                        <option value="folk">民谣</option>
+                                        <option value="electronic">电子</option>
+                                        <option value="jazz">爵士</option>
+                                        <option value="classical">古典</option>
+                                        <option value="other">其他</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- 代表作 -->
+                                <div>
+                                    <label class="block text-dark-gray font-medium mb-2" for="representativeWork">
+                                        代表作
+                                    </label>
+                                    <input type="text" id="representativeWork" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200" placeholder="请输入代表作名称，多个作品用逗号分隔">
+                                </div>
+                            </div>
+                            
+                            <!-- 个人简介 -->
+                            <div class="mt-6">
+                                <label class="block text-dark-gray font-medium mb-2" for="description">
+                                    个人简介
+                                </label>
+                                <textarea id="description" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring focus:ring-primary/20 transition-all duration-200" placeholder="请简要介绍你的音乐经历和风格（200字以内）"></textarea>
+                            </div>
+                            
+                            <!-- 上传头像 -->
+                            <div class="mt-6">
+                                <label class="block text-dark-gray font-medium mb-2">
+                                    上传头像
+                                </label>
+                                <div class="relative border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-all duration-200">
+                                    <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                    <div class="space-y-3">
+                                        <i class="fa fa-cloud-upload text-3xl text-gray-400"></i>
+                                        <p class="text-gray-500">点击或拖拽文件到此处上传</p>
+                                        <p class="text-xs text-gray-400">支持JPG、PNG格式，建议尺寸200x200px</p>
+                                        <button type="button" class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark transition-all duration-200">
+                                            选择文件
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 上传作品 -->
+                            <div class="mt-6">
+                                <label class="block text-dark-gray font-medium mb-2">
+                                    上传作品（至少1首）
+                                </label>
+                                <div class="relative border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-all duration-200">
+                                    <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer multiple">
+                                    <div class="space-y-3">
+                                        <i class="fa fa-music text-3xl text-gray-400"></i>
+                                        <p class="text-gray-500">点击或拖拽音乐文件到此处上传</p>
+                                        <p class="text-xs text-gray-400">支持MP3、WAV格式，单文件不超过100MB</p>
+                                        <button type="button" class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark transition-all duration-200">
+                                            选择音乐文件
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 协议 -->
+                            <div class="mt-6 flex items-center">
+                                <input type="checkbox" id="agreement" class="w-4 h-4 text-primary focus:ring-primary/20 border-gray-300 rounded">
+                                <label for="agreement" class="ml-2 text-sm text-dark-gray">
+                                    我已阅读并同意 <a href="#" class="text-primary hover:underline">《洛雪音乐人服务协议》</a> 和 <a href="#" class="text-primary hover:underline">《版权声明》</a>
+                                </label>
+                            </div>
+                            
+                            <!-- 提交按钮 -->
+                            <div class="mt-8">
+                                <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 hover-scale">
+                                    提交入驻申请
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例 -->
+    <section class="py-16 bg-primary/5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">成功案例</h2>
+                <p class="mt-4 text-dark-gray max-w-2xl mx-auto">
+                    看看其他音乐人如何通过洛雪音乐平台获得成功
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 案例1 -->
+                <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="relative h-48">
+                        <img src="https://picsum.photos/600/400?random=1004" alt="成功案例" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-6">
+                                <h3 class="text-white font-bold text-xl">张小明</h3>
+                                <p class="text-white/80 text-sm">独立音乐人</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dark-gray">
+                            "入驻洛雪音乐后，我的作品获得了更多曝光机会，短短3个月内播放量突破100万，还收到了商业合作邀请。"
+                        </p>
+                        <div class="mt-4 flex items-center">
+                            <div class="flex -space-x-2 mr-3">
+                                <img src="https://picsum.photos/100/100?random=1005" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                                <img src="https://picsum.photos/100/100?random=1006" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                                <img src="https://picsum.photos/100/100?random=1007" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                            </div>
+                            <div class="text-xs text-dark-gray">
+                                新增粉丝 23.5k
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例2 -->
+                <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="relative h-48">
+                        <img src="https://picsum.photos/600/400?random=1008" alt="成功案例" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-6">
+                                <h3 class="text-white font-bold text-xl">南方乐队</h3>
+                                <p class="text-white/80 text-sm">摇滚乐队</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dark-gray">
+                            "通过平台的演出推荐，我们获得了多个音乐节的表演机会，知名度大幅提升，专辑销量也增长了300%。"
+                        </p>
+                        <div class="mt-4 flex items-center">
+                            <div class="flex -space-x-2 mr-3">
+                                <img src="https://picsum.photos/100/100?random=1009" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                                <img src="https://picsum.photos/100/100?random=1010" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                                <img src="https://picsum.photos/100/100?random=1011" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                            </div>
+                            <div class="text-xs text-dark-gray">
+                                新增粉丝 56.2k
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 案例3 -->
+                <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-card-hover transition-all duration-300 hover-scale">
+                    <div class="relative h-48">
+                        <img src="https://picsum.photos/600/400?random=1012" alt="成功案例" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                            <div class="p-6">
+                                <h3 class="text-white font-bold text-xl">李雨晴</h3>
+                                <p class="text-white/80 text-sm">民谣歌手</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-dark-gray">
+                            "平台的精准推广让我的音乐被更多人听到，单曲《远方》登上了热门榜单，还被影视剧选中作为插曲。"
+                        </p>
+                        <div class="mt-4 flex items-center">
+                            <div class="flex -space-x-2 mr-3">
+                                <img src="https://picsum.photos/100/100?random=1013" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                                <img src="https://picsum.photos/100/100?random=1014" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                                <img src="https://picsum.photos/100/100?random=1015" alt="粉丝" class="w-6 h-6 rounded-full border border-white">
+                            </div>
+                            <div class="text-xs text-dark-gray">
+                                新增粉丝 41.8k
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                    查看更多成功案例 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold">常见问题</h2>
+                <p class="mt-4 text-dark-gray max-w-2xl mx-auto">
+                    解答你关于入驻的常见疑问
+                </p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ项目1 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center hover:bg-gray-50 transition-all duration-200">
+                        <span class="font-medium">入驻需要付费吗？</span>
+                        <i class="fa fa-chevron-down text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                        <p class="text-dark-gray">
+                            不需要。洛雪音乐平台对所有音乐人开放免费入驻，不收取任何入驻费用。我们通过推广和分发你的音乐作品，从广告和付费订阅中获取收益，与音乐人进行分成。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ项目2 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center hover:bg-gray-50 transition-all duration-200">
+                        <span class="font-medium">入驻审核需要多长时间？</span>
+                        <i class="fa fa-chevron-down text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 hidden">
+                        <p class="text-dark-gray">
+                            一般情况下，我们会在3个工作日内完成审核。审核结果将通过你填写的手机号码或电子邮箱通知。如果你的申请材料不完整或需要补充信息，审核时间可能会延长。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ项目3 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center hover:bg-gray-50 transition-all duration-200">
+                        <span class="font-medium">我需要上传哪些类型的音乐作品？</span>
+                        <i class="fa fa-chevron-down text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 hidden">
+                        <p class="text-dark-gray">
+                            你可以上传原创歌曲、翻唱作品、Demo等多种类型的音乐。为了保证审核通过率，建议上传高质量的原创作品，并确保你拥有作品的完整版权或合法授权。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ项目4 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center hover:bg-gray-50 transition-all duration-200">
+                        <span class="font-medium">音乐人如何获得收益？</span>
+                        <i class="fa fa-chevron-down text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 hidden">
+                        <p class="text-dark-gray">
+                            音乐人可以通过以下方式获得收益：音乐播放分成、数字专辑销售、粉丝打赏、演出合作、品牌赞助等。我们提供透明的收益报表，你可以随时查看你的收入情况。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- FAQ项目5 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center hover:bg-gray-50 transition-all duration-200">
+                        <span class="font-medium">入驻后可以获得哪些支持？</span>
+                        <i class="fa fa-chevron-down text-gray-400 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 hidden">
+                        <p class="text-dark-gray">
+                            入驻后，你将获得：音乐人专属认证标识、音乐数据分析工具、作品推广资源、演出机会推荐、粉丝互动功能、专业音乐顾问一对一指导等全方位支持。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                    查看完整帮助中心 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部CTA -->
+    <section class="py-16 bg-gradient-music from-primary to-primary-dark text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                立即加入洛雪音乐人<br>开启你的音乐之旅
+            </h2>
+            <p class="mt-4 text-white/90 max-w-2xl mx-auto mb-10">
+                与全球数百万音乐爱好者分享你的创作，获得专业支持，实现音乐梦想
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="bg-white text-primary-dark px-8 py-3 rounded-full font-semibold hover:bg-white/90 transition-all duration-300 hover-scale">
+                    立即入驻
+                </button>
+                <button class="bg-white/10 text-white border border-white/30 px-8 py-3 rounded-full font-semibold hover:bg-white/20 transition-all duration-300 hover-scale">
+                    了解更多
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <img src="https://lxmusic.toside.cn/logo.png" alt="洛雪音乐" class="h-8 mb-4">
+                    <p class="text-gray-400 text-sm">
+                        洛雪音乐是一个基于 Electron + Vue 开发的音乐软件，致力于为用户提供高品质的音乐体验。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">产品</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">下载客户端</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">音乐人平台</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">广告合作</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">支持</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">帮助中心</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">社区准则</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">法律</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">服务条款</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">隐私政策</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors duration-200">版权保护</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 洛雪音乐. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+        
+        // FAQ 折叠效果
+        document.querySelectorAll('.border.border-gray-200.rounded-lg.overflow-hidden button').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    content.classList.add('hidden');
+                    icon.style.transform = 'rotate(0)';
+                }
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置 - 洛雪音乐</title>
+    <!-- 引入Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入颜色选择器 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css">
+    <style>
+        :root {
+            --lx-primary: #a5d6a7;       /* 浅绿色 */
+            --lx-primary-dark: #81c784;  /* 更深一点的浅绿色 */
+            --lx-secondary: #ff8a65;     /* 辅助橙色 */
+            --lx-text: #333;             /* 主要文字 */
+            --lx-text-light: #666;       /* 次要文字 */
+            --lx-bg: #e8f9e6;            /* 页面背景 */
+            --lx-card-bg: #e0f7fa;       /* 卡片背景 */
+            --lx-border: #ccc;           /* 边框颜色 */
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--lx-bg);
+            color: var(--lx-text);
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        .lx-navbar {
+            background-color: var(--lx-card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 8px 0;
+        }
+
+        .lx-logo {
+            height: 30px;
+            filter: brightness(0) invert(1);
+        }
+
+        .lx-nav-link {
+            color: var(--lx-text-light);
+            font-size: 15px;
+            padding: 8px 15px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .lx-nav-link:hover,
+        .lx-nav-link.active {
+            color: var(--lx-primary);
+            background-color: rgba(165, 214, 167, 0.1);
+        }
+
+        .lx-search {
+            background-color: #d0e8d4;
+            border-radius: 20px;
+            padding: 8px 15px;
+            max-width: 280px;
+            border: 1px solid var(--lx-border);
+        }
+
+        .lx-search input {
+            background-color: transparent;
+            border: none;
+            outline: none;
+            width: 90%;
+            color: var(--lx-text);
+        }
+
+        .lx-btn-vip {
+            background: linear-gradient(135deg, #ff8a65, #f57c00);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 20px !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .lx-btn-vip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+        }
+
+        /* 设置页面样式 */
+        .lx-settings-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .lx-settings-card {
+            background-color: var(--lx-card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--lx-border);
+        }
+
+        .lx-settings-title {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--lx-primary-dark);
+            border-bottom: 2px solid var(--lx-primary);
+            padding-bottom: 8px;
+        }
+
+        .lx-setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--lx-border);
+        }
+
+        .lx-setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .lx-setting-label {
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .lx-setting-description {
+            font-size: 13px;
+            color: var(--lx-text-light);
+            margin-top: 5px;
+        }
+
+        .form-switch .form-check-input {
+            width: 3em;
+            height: 1.5em;
+            background-color: var(--lx-border);
+            border-color: var(--lx-border);
+        }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--lx-primary);
+            border-color: var(--lx-primary);
+        }
+
+        .form-select, .form-control {
+            background-color: white;
+            border: 1px solid var(--lx-border);
+            max-width: 300px;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: var(--lx-primary);
+            box-shadow: 0 0 0 0.25rem rgba(165, 214, 167, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--lx-primary);
+            border-color: var(--lx-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--lx-primary-dark);
+            border-color: var(--lx-primary-dark);
+        }
+
+        .lx-tab-content {
+            background-color: var(--lx-card-bg);
+            border-radius: 0 0 12px 12px;
+            padding: 20px;
+            border: 1px solid var(--lx-border);
+            border-top: none;
+        }
+
+        .lx-tabs {
+            display: flex;
+            border-bottom: none;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 5px;
+        }
+
+        .lx-tab {
+            padding: 12px 20px;
+            background-color: var(--lx-card-bg);
+            border: 1px solid var(--lx-border);
+            border-bottom: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--lx-text-light);
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+
+        .lx-tab.active {
+            background-color: var(--lx-primary);
+            color: white;
+            border-color: var(--lx-primary);
+        }
+
+        /* 快捷键设置 */
+        .lx-hotkey-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .lx-hotkey-label {
+            width: 200px;
+            font-weight: 500;
+        }
+
+        .lx-hotkey-input {
+            background-color: white;
+            border: 1px solid var(--lx-border);
+            padding: 6px 12px;
+            border-radius: 4px;
+            min-width: 200px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .lx-hotkey-input:focus {
+            outline: none;
+            border-color: var(--lx-primary);
+            box-shadow: 0 0 0 0.2rem rgba(165, 214, 167, 0.25);
+        }
+
+        /* 高级设置 */
+        .lx-advanced-setting {
+            margin-bottom: 15px;
+        }
+
+        .lx-code-block {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin-top: 5px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .lx-setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .lx-setting-control {
+                margin-top: 10px;
+                width: 100%;
+            }
+            
+            .form-select, .form-control {
+                max-width: 100%;
+            }
+            
+            .lx-hotkey-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .lx-hotkey-label {
+                margin-bottom: 5px;
+                width: 100%;
+            }
+        }
+
+        /* 自定义主题颜色选择器 */
+        .lx-theme-preview {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .lx-theme-preview.active {
+            border-color: var(--lx-text);
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lx-tab-pane {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* 重置按钮样式 */
+        .btn-reset {
+            color: var(--lx-text-light);
+            font-size: 12px;
+            padding: 2px 8px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg lx-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="../img/落雪音乐图标.jpeg" alt="洛雪音乐" class="lx-logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="home.html"><i class="fas fa-music me-2"></i>发现音乐</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="shop.html"><i class="fas fa-store me-2"></i>商城</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="musician.html"><i class="fas fa-microphone me-2"></i>音乐人</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link" href="client.html"><i class="fas fa-download me-2"></i>客户端</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link lx-nav-link active" href="set.html"><i class="fas fa-cog me-2"></i>设置</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center">
+                <div class="lx-search me-3">
+                    <i class="fas fa-search text-muted me-2"></i>
+                    <input type="text" placeholder="搜索音乐、歌手、专辑">
+                </div>
+                <a href="#" class="btn btn-sm lx-btn-vip me-2"><i class="fas fa-crown me-1"></i>支持我们</a>
+                <a href="#" class="btn btn-outline-secondary btn-sm">登录</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- 设置页面内容 -->
+<div class="lx-settings-container">
+    <h1 class="mb-4"><i class="fas fa-cog me-2"></i>设置</h1>
+    
+    <div class="lx-tabs mb-0" id="settingsTabs">
+        <div class="lx-tab active" data-tab="general"><i class="fas fa-sliders-h me-2"></i>常规设置</div>
+        <div class="lx-tab" data-tab="playback"><i class="fas fa-play-circle me-2"></i>播放设置</div>
+        <div class="lx-tab" data-tab="download"><i class="fas fa-download me-2"></i>下载设置</div>
+        <div class="lx-tab" data-tab="hotkeys"><i class="fas fa-keyboard me-2"></i>快捷键</div>
+        <div class="lx-tab" data-tab="advanced"><i class="fas fa-code me-2"></i>高级设置</div>
+        <div class="lx-tab" data-tab="about"><i class="fas fa-info-circle me-2"></i>关于</div>
+    </div>
+    
+    <div class="lx-tab-content">
+        <!-- 常规设置 -->
+        <div class="lx-tab-pane" id="general">
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-palette me-2"></i>外观设置</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        主题颜色
+                        <div class="lx-setting-description">选择您喜欢的应用主题颜色</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="d-flex align-items-center">
+                            <div class="lx-theme-preview active" style="background-color: #a5d6a7;" data-color="#a5d6a7"></div>
+                            <div class="lx-theme-preview" style="background-color: #64b5f6;" data-color="#64b5f6"></div>
+                            <div class="lx-theme-preview" style="background-color: #ff8a65;" data-color="#ff8a65"></div>
+                            <div class="lx-theme-preview" style="background-color: #ba68c8;" data-color="#ba68c8"></div>
+                            <div class="lx-theme-preview" style="background-color: #4db6ac;" data-color="#4db6ac"></div>
+                            <button class="btn btn-sm btn-outline-secondary ms-3" id="customThemeBtn">自定义...</button>
+                        </div>
+                        <div id="customThemePicker" class="mt-3" style="display: none;">
+                            <input type="color" id="themeColorPicker" value="#a5d6a7" class="form-control form-control-color">
+                            <button class="btn btn-sm btn-primary mt-2" id="applyCustomTheme">应用自定义颜色</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        深色模式
+                        <div class="lx-setting-description">启用深色主题，保护眼睛</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="darkModeCheck">
+                            <label class="form-check-label" for="darkModeCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        语言设置
+                        <div class="lx-setting-description">选择应用显示语言</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="languageSelect">
+                            <option value="zh-CN">简体中文</option>
+                            <option value="en">English</option>
+                            <option value="zh-TW">繁體中文</option>
+                            <option value="ja">日本語</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-power-off me-2"></i>启动设置</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        启动行为
+                        <div class="lx-setting-description">设置应用启动时的行为</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="startupBehavior">
+                            <option value="show">显示主界面</option>
+                            <option value="minimize">最小化到系统托盘</option>
+                            <option value="resume">继续上次播放</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        自动检查更新
+                        <div class="lx-setting-description">启动时自动检查新版本</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoUpdateCheck" checked>
+                            <label class="form-check-label" for="autoUpdateCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        显示桌面歌词
+                        <div class="lx-setting-description">在桌面上显示当前播放的歌词</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="desktopLyricsCheck" checked>
+                            <label class="form-check-label" for="desktopLyricsCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 播放设置 -->
+        <div class="lx-tab-pane" id="playback" style="display: none;">
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-volume-up me-2"></i>音频设置</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        播放音质
+                        <div class="lx-setting-description">选择默认播放音质 (根据网络状况自动调整)</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="audioQuality">
+                            <option value="128">标准 (128kbps)</option>
+                            <option value="320" selected>高品质 (320kbps)</option>
+                            <option value="flac">无损 (FLAC)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        音量记忆
+                        <div class="lx-setting-description">记住上次退出时的音量大小</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="volumeMemoryCheck" checked>
+                            <label class="form-check-label" for="volumeMemoryCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        音频输出设备
+                        <div class="lx-setting-description">选择音频输出设备</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="audioOutput">
+                            <option value="default">默认设备</option>
+                            <option value="headphones">耳机</option>
+                            <option value="speakers">扬声器</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        音频增强
+                        <div class="lx-setting-description">启用音频增强效果</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="audioEnhancementCheck">
+                            <label class="form-check-label" for="audioEnhancementCheck">启用</label>
+                        </div>
+                        <div id="audioEnhancementSettings" style="display: none; margin-top: 10px;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="bassBoostCheck" checked>
+                                <label class="form-check-label" for="bassBoostCheck">低音增强</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="virtualizerCheck">
+                                <label class="form-check-label" for="virtualizerCheck">虚拟环绕声</label>
+                            </div>
+                            <div class="mt-2">
+                                <label for="eqPreset" class="form-label">均衡器预设</label>
+                                <select class="form-select" id="eqPreset">
+                                    <option value="flat">平坦</option>
+                                    <option value="pop">流行</option>
+                                    <option value="rock">摇滚</option>
+                                    <option value="jazz">爵士</option>
+                                    <option value="classical">古典</option>
+                                    <option value="custom">自定义</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-random me-2"></i>播放行为</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        自动播放下一首
+                        <div class="lx-setting-description">当前歌曲结束后自动播放下一首</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoPlayNextCheck" checked>
+                            <label class="form-check-label" for="autoPlayNextCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        播放模式
+                        <div class="lx-setting-description">默认播放模式</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="playMode">
+                            <option value="sequence">顺序播放</option>
+                            <option value="loop" selected>列表循环</option>
+                            <option value="single">单曲循环</option>
+                            <option value="random">随机播放</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        歌词显示设置
+                        <div class="lx-setting-description">歌词显示方式</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="lyricsDisplay">
+                            <option value="line">逐行显示</option>
+                            <option value="scroll" selected>滚动显示</option>
+                            <option value="karaoke">卡拉OK模式</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        自动下载歌词
+                        <div class="lx-setting-description">播放时自动下载缺失的歌词</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoDownloadLyricsCheck" checked>
+                            <label class="form-check-label" for="autoDownloadLyricsCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 下载设置 -->
+        <div class="lx-tab-pane" id="download" style="display: none;">
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-folder-open me-2"></i>下载目录</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        下载目录
+                        <div class="lx-setting-description">选择音乐下载保存的位置</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="downloadPath" value="C:\Users\Username\Music\洛雪音乐">
+                            <button class="btn btn-outline-secondary" type="button" id="browseDownloadPath">浏览</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        文件命名规则
+                        <div class="lx-setting-description">设置下载文件的命名格式</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="fileNameFormat">
+                            <option value="artist-title">歌手 - 歌曲名</option>
+                            <option value="title-artist">歌曲名 - 歌手</option>
+                            <option value="title" selected>歌曲名</option>
+                            <option value="custom">自定义...</option>
+                        </select>
+                        <div id="customFileNameFormat" style="display: none; margin-top: 10px;">
+                            <input type="text" class="form-control" placeholder="例如: {artist} - {title} ({album})">
+                            <small class="text-muted">可用变量: {title}, {artist}, {album}, {year}</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        创建子文件夹
+                        <div class="lx-setting-description">按专辑/歌手创建子文件夹</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="subFolderCreation">
+                            <option value="none">不创建</option>
+                            <option value="artist" selected>按歌手</option>
+                            <option value="album">按专辑</option>
+                            <option value="both">按歌手和专辑</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-download me-2"></i>下载选项</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        下载音质
+                        <div class="lx-setting-description">选择下载音乐的音质</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="downloadQuality">
+                            <option value="128">标准 (128kbps)</option>
+                            <option value="320" selected>高品质 (320kbps)</option>
+                            <option value="flac">无损 (FLAC)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        同时下载数量
+                        <div class="lx-setting-description">设置同时进行的下载任务数 (1-5)</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <input type="number" class="form-control" id="concurrentDownloads" min="1" max="5" value="3" style="width: 80px;">
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        自动下载封面
+                        <div class="lx-setting-description">下载音乐时自动下载专辑封面</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="autoDownloadCoverCheck" checked>
+                            <label class="form-check-label" for="autoDownloadCoverCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        下载完成后通知
+                        <div class="lx-setting-description">下载完成后显示系统通知</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="downloadNotificationCheck" checked>
+                            <label class="form-check-label" for="downloadNotificationCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 快捷键设置 -->
+        <div class="lx-tab-pane" id="hotkeys" style="display: none;">
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-keyboard me-2"></i>全局快捷键</h3>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>全局快捷键在应用窗口未激活时也能使用
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">播放/暂停</div>
+                        <div class="lx-hotkey-input" data-action="playPause">Ctrl+Alt+Space</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">下一首</div>
+                        <div class="lx-hotkey-input" data-action="next">Ctrl+Alt+Right</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">上一首</div>
+                        <div class="lx-hotkey-input" data-action="prev">Ctrl+Alt+Left</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">音量增加</div>
+                        <div class="lx-hotkey-input" data-action="volumeUp">Ctrl+Alt+Up</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">音量减少</div>
+                        <div class="lx-hotkey-input" data-action="volumeDown">Ctrl+Alt+Down</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">显示/隐藏主窗口</div>
+                        <div class="lx-hotkey-input" data-action="toggleWindow">Ctrl+Alt+L</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-window-maximize me-2"></i>应用内快捷键</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">喜欢歌曲</div>
+                        <div class="lx-hotkey-input" data-action="like">L</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">搜索</div>
+                        <div class="lx-hotkey-input" data-action="search">Ctrl+F</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">播放列表</div>
+                        <div class="lx-hotkey-input" data-action="playlist">Ctrl+P</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-hotkey-item">
+                        <div class="lx-hotkey-label">全屏模式</div>
+                        <div class="lx-hotkey-input" data-action="fullscreen">F11</div>
+                        <button class="btn btn-sm btn-reset">重置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 高级设置 -->
+        <div class="lx-tab-pane" id="advanced" style="display: none;">
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-server me-2"></i>网络设置</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        代理设置
+                        <div class="lx-setting-description">设置网络代理服务器</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <select class="form-select" id="proxySettings">
+                            <option value="none">不使用代理</option>
+                            <option value="system">使用系统代理</option>
+                            <option value="custom">自定义代理</option>
+                        </select>
+                        <div id="customProxySettings" style="display: none; margin-top: 10px;">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" placeholder="地址">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" placeholder="端口">
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="用户名">
+                                        <input type="password" class="form-control" placeholder="密码">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        缓存设置
+                        <div class="lx-setting-description">设置音频缓存大小</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="d-flex align-items-center">
+                            <input type="range" class="form-range" id="cacheSize" min="50" max="500" step="50" value="200" style="width: 200px;">
+                            <span class="ms-3" id="cacheSizeValue">200 MB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lx-settings-card">
+                <h3 class="lx-settings-title"><i class="fas fa-terminal me-2"></i>开发者选项</h3>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        调试模式
+                        <div class="lx-setting-description">启用开发者工具和调试日志</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="debugModeCheck">
+                            <label class="form-check-label" for="debugModeCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        自定义API
+                        <div class="lx-setting-description">设置自定义音乐API地址</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <input type="text" class="form-control" id="customApiUrl" placeholder="https://api.example.com/music">
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        实验性功能
+                        <div class="lx-setting-description">启用未完全测试的新功能</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="experimentalFeaturesCheck">
+                            <label class="form-check-label" for="experimentalFeaturesCheck">启用</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lx-setting-item">
+                    <div class="lx-setting-label">
+                        重置所有设置
+                        <div class="lx-setting-description">恢复所有设置为默认值</div>
+                    </div>
+                    <div class="lx-setting-control">
+                        <button class="btn btn-outline-danger" id="resetAllSettings">重置所有设置</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 关于页面 -->
+        <div class="lx-tab-pane" id="about" style="display: none;">
+            <div class="lx-settings-card text-center">
+                <img src="https://lxmusic.toside.cn/logo.png" alt="洛雪音乐" style="height: 100px; margin-bottom: 20px;">
+                <h3>洛雪音乐助手</h3>
+                <p class="text-muted">版本: v2.6.0 (Build 20230615)</p>
+                
+                <div class="d-flex justify-content-center mt-4 mb-4">
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="fas fa-download me-1"></i>检查更新</a>
+                    <a href="#" class="btn btn-outline-secondary me-2"><i class="fas fa-book me-1"></i>帮助文档</a>
+                    <a href="#" class="btn btn-outline-success"><i class="fas fa-heart me-1"></i>支持我们</a>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-info-circle me-2"></i>关于</h5>
+                        <p class="text-start">洛雪音乐助手是一个基于 Electron + Vue 开发的音乐软件，支持多平台音乐搜索与播放。</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5><i class="fas fa-code-branch me-2"></i>开源信息</h5>
+                        <p class="text-start">本项目是开源软件，遵循 MIT 许可证。源代码托管在 GitHub 上。</p>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h5><i class="fas fa-users me-2"></i>贡献者</h5>
+                    <div class="d-flex flex-wrap justify-content-center">
+                        <div class="m-2 text-center">
+                            <img src="https://picsum.photos/50/50?random=101" class="rounded-circle" alt="贡献者">
+                            <div>开发者A</div>
+                        </div>
+                        <div class="m-2 text-center">
+                            <img src="https://picsum.photos/50/50?random=102" class="rounded-circle" alt="贡献者">
+                            <div>开发者B</div>
+                        </div>
+                        <div class="m-2 text-center">
+                            <img src="https://picsum.photos/50/50?random=103" class="rounded-circle" alt="贡献者">
+                            <div>设计师C</div>
+                        </div>
+                        <div class="m-2 text-center">
+                            <img src="https://picsum.photos/50/50?random=104" class="rounded-circle" alt="贡献者">
+                            <div>测试员D</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h5><i class="fas fa-link me-2"></i>相关链接</h5>
+                    <div class="d-flex justify-content-center">
+                        <a href="#" class="btn btn-sm btn-outline-dark me-2"><i class="fab fa-github me-1"></i>GitHub</a>
+                        <a href="#" class="btn btn-sm btn-outline-primary me-2"><i class="fab fa-telegram me-1"></i>Telegram</a>
+                        <a href="#" class="btn btn-sm btn-outline-info me-2"><i class="fab fa-twitter me-1"></i>Twitter</a>
+                        <a href="#" class="btn btn-sm btn-outline-danger"><i class="fab fa-youtube me-1"></i>YouTube</a>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-muted">
+                    <small>© 2023 洛雪音乐助手 - 保留所有权利</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 保存按钮 -->
+        <div class="text-end mt-4">
+            <button class="btn btn-primary me-2" id="saveSettings"><i class="fas fa-save me-1"></i>保存设置</button>
+            <button class="btn btn-outline-secondary" id="resetSettings">恢复默认</button>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="lx-footer text-white py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5>关于洛雪音乐</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50">项目介绍</a></li>
+                    <li><a href="#" class="text-white-50">更新日志</a></li>
+                    <li><a href="#" class="text-white-50">帮助文档</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>支持我们</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-white-50">捐赠支持</a></li>
+                    <li><a href="#" class="text-white-50">反馈建议</a></li>
+                    <li><a href="#" class="text-white-50">GitHub</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>联系我们</h5>
+                <div class="d-flex">
+                    <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fas fa-envelope fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-white-50 mt-3">
+            <small>洛雪音乐助手 - 一个基于 Electron + Vue 开发的音乐软件</small>
+        </div>
+    </div>
+</footer>
+
+<!-- 引入Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- 引入颜色选择器 -->
+<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 标签切换功能
+        const tabs = document.querySelectorAll('.lx-tab');
+        const tabPanes = document.querySelectorAll('.lx-tab-pane');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // 更新活动标签
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // 显示对应的内容区域
+                tabPanes.forEach(pane => pane.style.display = 'none');
+                document.getElementById(tabId).style.display = 'block';
+            });
+        });
+        
+        // 主题颜色选择
+        const themePreviews = document.querySelectorAll('.lx-theme-preview');
+        themePreviews.forEach(preview => {
+            preview.addEventListener('click', function() {
+                themePreviews.forEach(p => p.classList.remove('active'));
+                this.classList.add('active');
+                const color = this.getAttribute('data-color');
+                // 这里可以添加应用主题颜色的逻辑
+                console.log('Selected theme color:', color);
+            });
+        });
+        
+        // 自定义主题按钮
+        document.getElementById('customThemeBtn').addEventListener('click', function() {
+            const picker = document.getElementById('customThemePicker');
+            picker.style.display = picker.style.display === 'none' ? 'block' : 'none';
+        });
+        
+        // 应用自定义颜色
+        document.getElementById('applyCustomTheme').addEventListener('click', function() {
+            const color = document.getElementById('themeColorPicker').value;
+            console.log('Applying custom color:', color);
+            // 这里可以添加应用自定义颜色的逻辑
+            document.getElementById('customThemePicker').style.display = 'none';
+        });
+        
+        // 音频增强设置显示/隐藏
+        document.getElementById('audioEnhancementCheck').addEventListener('change', function() {
+            document.getElementById('audioEnhancementSettings').style.display = 
+                this.checked ? 'block' : 'none';
+        });
+        
+        // 文件名格式自定义显示/隐藏
+        document.getElementById('fileNameFormat').addEventListener('change', function() {
+            document.getElementById('customFileNameFormat').style.display = 
+                this.value === 'custom' ? 'block' : 'none';
+        });
+        
+        // 代理设置自定义显示/隐藏
+        document.getElementById('proxySettings').addEventListener('change', function() {
+            document.getElementById('customProxySettings').style.display = 
+                this.value === 'custom' ? 'block' : 'none';
+        });
+        
+        // 缓存大小显示
+        document.getElementById('cacheSize').addEventListener('input', function() {
+            document.getElementById('cacheSizeValue').textContent = this.value + ' MB';
+        });
+        
+        // 快捷键设置
+        const hotkeyInputs = document.querySelectorAll('.lx-hotkey-input');
+        hotkeyInputs.forEach(input => {
+            input.addEventListener('click', function() {
+                this.textContent = '按下组合键...';
+                const keyListener = function(e) {
+                    e.preventDefault();
+                    let keyStr = '';
+                    
+                    if (e.ctrlKey) keyStr += 'Ctrl+';
+                    if (e.altKey) keyStr += 'Alt+';
+                    if (e.shiftKey) keyStr += 'Shift+';
+                    
+                    // 排除修饰键本身
+                    if (!['Control', 'Alt', 'Shift', 'Meta'].includes(e.key)) {
+                        keyStr += e.key;
+                    } else if (e.key === 'Meta') {
+                        keyStr += 'Cmd+';
+                    }
+                    
+                    // 确保不以+结尾
+                    if (keyStr.endsWith('+')) {
+                        keyStr = keyStr.slice(0, -1);
+                    }
+                    
+                    // 至少需要一个非修饰键
+                    if (!['Ctrl', 'Alt', 'Shift', 'Cmd'].includes(e.key)) {
+                        input.textContent = keyStr;
+                        document.removeEventListener('keydown', keyListener);
+                        
+                        // 这里可以保存快捷键设置
+                        console.log('Set hotkey for', input.getAttribute('data-action'), 'to', keyStr);
+                    }
+                };
+                
+                document.addEventListener('keydown', keyListener);
+            });
+        });
+        
+        // 重置快捷键
+        document.querySelectorAll('.btn-reset').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const action = input.getAttribute('data-action');
+                let defaultKey = '';
+                
+                // 设置默认快捷键
+                switch(action) {
+                    case 'playPause': defaultKey = 'Ctrl+Alt+Space'; break;
+                    case 'next': defaultKey = 'Ctrl+Alt+Right'; break;
+                    case 'prev': defaultKey = 'Ctrl+Alt+Left'; break;
+                    case 'volumeUp': defaultKey = 'Ctrl+Alt+Up'; break;
+                    case 'volumeDown': defaultKey = 'Ctrl+Alt+Down'; break;
+                    case 'toggleWindow': defaultKey = 'Ctrl+Alt+L'; break;
+                    case 'like': defaultKey = 'L'; break;
+                    case 'search': defaultKey = 'Ctrl+F'; break;
+                    case 'playlist': defaultKey = 'Ctrl+P'; break;
+                    case 'fullscreen': defaultKey = 'F11'; break;
+                }
+                
+                input.textContent = defaultKey;
+                console.log('Reset hotkey for', action, 'to default:', defaultKey);
+            });
+        });
+        
+        // 保存设置
+        document.getElementById('saveSettings').addEventListener('click', function() {
+            // 这里可以添加保存所有设置的逻辑
+            console.log('Settings saved');
+            alert('设置已保存！');
+        });
+        
+        // 重置设置
+        document.getElementById('resetSettings').addEventListener('click', function() {
+            if (confirm('确定要恢复默认设置吗？')) {
+                // 这里可以添加重置设置的逻辑
+                console.log('Settings reset to default');
+                alert('已恢复默认设置！');
+            }
+        });
+        
+        // 重置所有设置
+        document.getElementById('resetAllSettings').addEventListener('click', function() {
+            if (confirm('确定要重置所有设置吗？此操作不可撤销！')) {
+                // 这里可以添加重置所有设置的逻辑
+                console.log('All settings reset');
+                alert('所有设置已重置！');
+            }
+        });
+    });
+</script>
+</body>
+</html>

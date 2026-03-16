@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洛雪音乐 - 支持我们</title>
+    <!-- 引入Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --lx-primary: #a5d6a7;       /* 浅绿色 */
+            --lx-primary-dark: #81c784;  /* 更深一点的浅绿色 */
+            --lx-secondary: #ff8a65;     /* 辅助橙色 */
+            --lx-text: #333;             /* 主要文字 */
+            --lx-text-light: #666;       /* 次要文字 */
+            --lx-bg: #e8f9e6;            /* 页面背景 */
+            --lx-card-bg: #e0f7fa;       /* 卡片背景 */
+            --lx-border: #ccc;           /* 边框颜色 */
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--lx-bg);
+            color: var(--lx-text);
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        .lx-navbar {
+            background-color: var(--lx-card-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 8px 0;
+        }
+
+        .lx-logo {
+            height: 30px;
+            filter: brightness(0) invert(1);
+        }
+
+        .lx-nav-link {
+            color: var(--lx-text-light);
+            font-size: 15px;
+            padding: 8px 15px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .lx-nav-link:hover,
+        .lx-nav-link.active {
+            color: var(--lx-primary);
+            background-color: rgba(165, 214, 167, 0.1);
+        }
+
+        .lx-search {
+            background-color: #d0e8d4;
+            border-radius: 20px;
+            padding: 8px 15px;
+            max-width: 280px;
+            border: 1px solid var(--lx-border);
+        }
+
+        .lx-search input {
+            background-color: transparent;
+            border: none;
+            outline: none;
+            width: 90%;
+            color: var(--lx-text);
+        }
+
+        .lx-btn-vip {
+            background: linear-gradient(135deg, #ff8a65, #f57c00);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 20px !important;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .lx-btn-vip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+        }
+
+        /* 支持页面专属样式 */
+        .support-header {
+            background: linear-gradient(135deg, var(--lx-primary), var(--lx-primary-dark));
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); /* 波浪底纹 */
+        }
+
+        .support-title {
+            font-size: 36px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .support-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+        }
+
+        .support-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            color: var(--lx-primary);
+            margin-bottom: 20px;
+        }
+
+        .donate-btn {
+            background: linear-gradient(135deg, var(--lx-secondary), #f57c00);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3);
+        }
+
+        .support-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .support-list li {
+            margin: 10px 0;
+            color: var(--lx-text-light);
+            display: flex;
+            align-items: center;
+        }
+
+        .support-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--lx-primary);
+            margin-right: 10px;
+        }
+
+        .benefit-section {
+            background-color: var(--lx-card-bg);
+            padding: 50px 20px;
+            border-radius: 15px;
+            margin: 50px 0;
+        }
+
+        .benefit-title {
+            color: var(--lx-primary-dark);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .thank-img {
+            max-width: 100%; /* 确保图片的最大宽度不超过其容器的宽度 */
+            height: auto; /* 保持图片的高宽比 */
+            margin: 30px auto 0;
+        }
+
+        /* 添加媒体查询以优化不同屏幕尺寸下的显示效果 */
+        @media (max-width: 768px) {
+            .support-header {
+                clip-path: none;
+            }
+            
+            .support-title {
+                font-size: 28px;
+            }
+            
+            .lx-nav-link {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+
+            .thank-img {
+                max-width: 300px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1200px) {
+            .thank-img {
+                max-width: 400px;
+            }
+        }
+        
+        @media (min-width: 1201px) {
+            .thank-img {
+                max-width: 500px;
+            }
+        }
+
+        /* 页脚样式 */
+        .lx-footer {
+            background-color: #8fbc8f; /* 稍微深一点的绿色 */
+            border-top: 1px solid var(--lx-border);
+        }
+
+        .lx-footer a {
+            color: #ffffff; /* 页脚链接颜色为白色 */
+        }
+
+        .lx-footer h5 {
+            color: #ffffff; /* 页脚标题颜色为白色 */
+        }
+
+        .lx-footer .text-white-50 {
+            color: rgba(255, 255, 255, 0.5); /* 页脚次要文字颜色为半透明白色 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg lx-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="support.html">
+                <img src="../img/落雪音乐图标.jpeg" alt="洛雪音乐" class="lx-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link" href="home.html"><i class="fas fa-home me-1"></i>首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link" href="musician.html"><i class="fas fa-music me-1"></i>音乐人</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link lx-nav-link active" href="support.html"><i class="fas fa-heart me-1"></i>支持我们</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="lx-search me-3">
+                        <i class="fas fa-search text-muted me-2"></i>
+                        <input type="text" placeholder="搜索音乐、歌手、专辑">
+                    </div>
+                    <a href="#" class="btn btn-sm lx-btn-vip me-2"><i class="fas fa-crown me-1"></i>会员中心</a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm">登录</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="container">
+        <!-- 支持头部 -->
+        <div class="support-header">
+            <div class="container">
+                <h1 class="support-title">感谢一路相伴</h1>
+                <p class="support-subtitle">
+                    洛雪音乐已陪伴您 <strong class="text-warning">3000+ 天</strong>，<br>
+                    您的支持是我们对抗版权成本与服务器压力的最大动力！
+                </p>
+                <a href="#" class="btn donate-btn mt-4" data-bs-toggle="modal" data-bs-target="#qrcodeModal"><i class="fas fa-heart me-2"></i> 立即支持</a>
+            </div>
+        </div>
+
+        <!-- 支持方式 -->
+        <div class="row g-4" id="donate-section">
+            <!-- 会员订阅 -->
+            <div class="col-md-4">
+                <div class="support-card">
+                    <i class="card-icon fas fa-user-plus"></i>
+                    <h3 class="mb-3">会员订阅</h3>
+                    <p class="text-muted">推荐长期用户选择</p>
+                    <ul class="support-list">
+                        <li>无广告纯净体验</li>
+                        <li>无损音质免费下载</li>
+                        <li>专属客服优先响应</li>
+                        <li>每月赠送3首付费歌曲</li>
+                    </ul>
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn donate-btn w-100" data-bs-toggle="modal" data-bs-target="#qrcodeModal">¥12/月 立即订阅</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 单次捐赠 -->
+            <div class="col-md-4">
+                <div class="support-card">
+                    <i class="card-icon fas fa-hand-holding-heart"></i>
+                    <h3 class="mb-3">单次捐赠</h3>
+                    <p class="text-muted">金额自由，心意无价</p>
+                    <div class="donate-amounts mb-3">
+                        <button class="btn btn-light me-2" data-amount="10">¥10</button>
+                        <button class="btn btn-light me-2" data-amount="30">¥30</button>
+                        <button class="btn btn-light me-2" data-amount="50">¥50</button>
+                        <button class="btn btn-light" data-amount="other">其他金额</button>
+                    </div>
+                    <ul class="support-list">
+                        <li>捐赠≥¥20 获「支持者」勋章</li>
+                        <li>捐赠记录永久展示</li>
+                        <li>参与年度用户答谢会</li>
+                    </ul>
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn donate-btn w-100" data-bs-toggle="modal" data-bs-target="#qrcodeModal">确认捐赠</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推广支持 -->
+            <div class="col-md-4">
+                <div class="support-card">
+                    <i class="card-icon fas fa-share-alt"></i>
+                    <h3 class="mb-3">免费推广</h3>
+                    <p class="text-muted">无需付费，轻松助力</p>
+                    <ul class="support-list">
+                        <li>分享歌单到微信/QQ</li>
+                        <li>在抖音/B站安利平台</li>
+                        <li>邀请好友注册得10天会员</li>
+                    </ul>
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn btn-outline-secondary w-100" data-bs-toggle="modal" data-bs-target="#shareModal">
+                            <i class="fas fa-share me-2"></i> 立即分享
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 捐赠福利 -->
+        <div class="benefit-section">
+            <h2 class="benefit-title">成为支持者可享受</h2>
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                    <h4>专属身份标识</h4>
+                    <p class="text-muted">评论区/个人页展示独特勋章</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-download fa-2x text-primary mb-2"></i>
+                    <h4>无损音质下载</h4>
+                    <p class="text-muted">全站歌曲无限制下载</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="fas fa-comment-dots fa-2x text-secondary mb-2"></i>
+                    <h4>优先反馈通道</h4>
+                    <p class="text-muted">建议与bug优先处理</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 感谢插画 -->
+        <div class="text-center">
+            <img src="../img/支持3.jpg" alt="感谢插画" class="thank-img">
+            <p class="lx-text-light mt-3">每一份支持都让音乐梦想更近一步</p>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="lx-footer text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>关于洛雪音乐</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">项目介绍</a></li>
+                        <li><a href="#" class="text-white-50">更新日志</a></li>
+                        <li><a href="#" class="text-white-50">帮助文档</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>支持我们</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50">捐赠支持</a></li>
+                        <li><a href="#" class="text-white-50">反馈建议</a></li>
+                        <li><a href="#" class="text-white-50">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>联系我们</h5>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-telegram fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fas fa-envelope fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-white-50 mt-3">
+                <small>洛雪音乐助手 - 一个基于 Electron + Vue 开发的音乐软件</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 分享弹窗 -->
+    <div class="modal fade" id="shareModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">分享到社交平台</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-center gap-3 mb-3">
+                        <a href="#" class="text-success"><i class="fab fa-weixin fa-2x"></i></a>
+                        <a href="#" class="text-primary"><i class="fab fa-qq fa-2x"></i></a>
+                        <a href="#" class="text-warning"><i class="fab fa-douyin fa-2x"></i></a>
+                    </div>
+                    <p class="text-muted">复制以下文案推荐给好友：</p>
+                    <textarea class="form-control mt-2" rows="3" readonly>
+发现一个超好用的免费音乐平台「洛雪音乐」，无广告还能下载无损音质！
+点击下载：https://lxmusic.com
+                    </textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码弹窗 -->
+    <div class="modal fade" id="qrcodeModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">使用二维码支付</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body d-flex justify-content-center">
+                    <img src="../img/二维码.png" alt="支付二维码" style="max-width: 200px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
